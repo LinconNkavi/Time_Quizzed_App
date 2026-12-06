@@ -189,7 +189,7 @@ p {
 }
 
 .timer-badge {
-  background-color: #ef4444;
+  background-color: #2563eb;
   color: #ffffff;
   padding: 6px 14px;
   border-radius: 20px;
@@ -287,14 +287,6 @@ p {
   color: var(--text-color);
 }
 
-/* Trophy Icon Styling */
-.trophy-icon {
-  width: 22px;
-  height: 22px;
-  vertical-align: middle;
-  margin-right: 6px;
-  object-fit: contain;
-}
 
 /* Custom Yes/No Modal Popup Styles */
 .modal-overlay {
@@ -362,3 +354,84 @@ p {
 .leaderboard-table td {
   color: var(--text-color);
 }
+
+/* ==========================================================
+   ICONS (real SVG icons from icons.js, replacing emojis)
+   ========================================================== */
+.icon { flex-shrink: 0; display: block; }
+
+/* buttons and badges line up their icon and text */
+.btn, .theme-btn, .pause-btn, .timer-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+.theme-btn { gap: 6px; transition: background-color 0.2s, border-color 0.2s; }
+.theme-btn:hover { background-color: var(--info-bg); }
+.pause-btn { gap: 6px; }
+
+/* timer: blue while there is time, red in the last 5 seconds */
+.timer-badge { gap: 6px; min-width: 84px; font-variant-numeric: tabular-nums; transition: background-color 0.3s; }
+.timer-badge.low { background-color: #ef4444; animation: tick 1s ease-in-out infinite; }
+@keyframes tick { 50% { opacity: 0.75; } }
+
+/* start screen info rows */
+.info-box p { display: flex; align-items: flex-start; gap: 10px; }
+.info-box p + p { margin-top: 6px; }
+.info-box p .icon { color: var(--heading-color); margin-top: 3px; }
+#result-screen .info-box p { display: block; }
+
+/* leaderboard title */
+.leaderboard h3 { display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* anti-cheat alert */
+.alert-box { display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* missed-question review */
+.review-line { display: flex; align-items: flex-start; gap: 8px; }
+.review-line .icon { margin-top: 2px; }
+.review-line.wrong { color: #ef4444; }
+.review-line.right { color: #16a34a; }
+body:not(.light-mode) .review-line.right { color: #22c55e; }
+
+/* keyboard users can see where they are */
+button:focus-visible, input:focus-visible { outline: 3px solid var(--heading-color); outline-offset: 2px; }
+
+/* ==========================================================
+   RESPONSIVE: fits laptops, tablets and phones
+   ========================================================== */
+.leaderboard { overflow-x: auto; }
+.option-btn { overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  body { padding: 12px; align-items: flex-start; }
+  .card { padding: 20px 16px; border-radius: 10px; }
+  h1 { font-size: 1.6rem; margin-bottom: 16px; }
+  h2 { font-size: 1.2rem; margin-bottom: 14px; }
+  .btn { padding: 12px 18px; font-size: 15px; }
+  .option-btn { padding: 12px; font-size: 15px; }
+  .quiz-header { flex-wrap: wrap; gap: 10px; }
+  .quiz-header #question-tracker { font-weight: 600; }
+  .header-right { margin-left: auto; gap: 8px; }
+  .timer-badge { min-width: 70px; padding: 6px 10px; }
+  .pause-btn { padding: 6px 10px; }
+  .navigation-controls { gap: 10px; }
+  .navigation-controls .btn { flex: 1; }
+  .save-score-form { flex-direction: column; }
+  .save-score-form input { padding: 12px; font-size: 16px; }
+  .leaderboard { padding: 12px 10px; }
+  .leaderboard-table th, .leaderboard-table td { padding: 8px 6px; font-size: 13px; }
+  .modal-card { padding: 22px 18px; }
+  .modal-buttons .btn { flex: 1; }
+}
+
+@media (max-width: 360px) {
+  .theme-btn span { display: none; }   /* icon only on very small phones */
+  .theme-btn { padding: 8px; }
+}
+
+
+/* keep Next on the right even when Back is hidden (question 1) */
+#next-btn { margin-left: auto; }

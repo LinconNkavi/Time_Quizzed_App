@@ -101,7 +101,7 @@ function initQuiz() {
     isPaused: false
   };
 
-  pauseBtn.textContent = '⏸️ Pause';
+  setIconLabel(pauseBtn, 'pause', 'Pause');
 
   state.globalTimerInterval = setInterval(() => {
     if (!state.isPaused) {
@@ -114,12 +114,12 @@ function initQuiz() {
 function startQuestionTimer() {
   clearInterval(state.timerInterval);
   state.timer = QUESTION_TIME_LIMIT; // Uses your configuration constant
-  timerDisplay.textContent = `⏳ ${state.timer}s`;
+  showTimer();
 
   state.timerInterval = setInterval(() => {
     if (!state.isPaused) {
       state.timer--;
-      timerDisplay.textContent = `⏳ ${state.timer}s`;
+      showTimer();
 
       if (state.timer <= 0) {
         clearInterval(state.timerInterval);
@@ -127,6 +127,12 @@ function startQuestionTimer() {
       }
     }
   }, 1000);
+}
+
+// Shows the seconds left with a stopwatch icon; turns red in the last 5 seconds
+function showTimer() {
+  setIconLabel(timerDisplay, 'timer', `${state.timer}s`);
+  timerDisplay.classList.toggle('low', state.timer <= 5);
 }
 
 function stopQuestionTimer() {
@@ -142,12 +148,13 @@ function togglePause() {
   const buttons = optionsContainer.querySelectorAll('.option-btn');
 
   if (state.isPaused) {
-    pauseBtn.textContent = '▶️ Resume';
-    timerDisplay.textContent = `⏳ Paused`;
+    setIconLabel(pauseBtn, 'play', 'Resume');
+    setIconLabel(timerDisplay, 'pause', 'Paused');
+    timerDisplay.classList.remove('low');
     buttons.forEach(btn => btn.disabled = true);
   } else {
-    pauseBtn.textContent = '⏸️ Pause';
-    timerDisplay.textContent = `⏳ ${state.timer}s`;
+    setIconLabel(pauseBtn, 'pause', 'Pause');
+    showTimer();
     buttons.forEach(btn => btn.disabled = false);
   }
 }
@@ -172,7 +179,7 @@ function handleTimeout() {
 // --- UI RENDER FUNCTIONS ---
 function renderQuestion() {
   state.isPaused = false;
-  pauseBtn.textContent = '⏸️ Pause';
+  setIconLabel(pauseBtn, 'pause', 'Pause');
 
   const currentQ = state.questions[state.currentIndex];
   const attempted = state.userAnswers[state.currentIndex] !== null;
@@ -188,17 +195,18 @@ function renderQuestion() {
   }
 
   if (state.currentIndex === state.questions.length - 1) {
-    nextBtn.textContent = 'Submit';
+    nextBtn.innerHTML = '<span>Submit</span>' + icon('send', 16);
     nextBtn.classList.add('btn-submit');
   } else {
-    nextBtn.textContent = 'Next';
+    nextBtn.innerHTML = '<span>Next</span>' + icon('chevronRight');
     nextBtn.classList.remove('btn-submit');
   }
 
   if (attempted) {
     alertBanner.classList.remove('hidden');
     stopQuestionTimer();
-    timerDisplay.textContent = `⏳ Locked`;
+    setIconLabel(timerDisplay, 'lock', 'Locked');
+    timerDisplay.classList.remove('low');
     pauseBtn.classList.add('hidden');
   } else {
     alertBanner.classList.add('hidden');
@@ -294,8 +302,8 @@ function showResults() {
       div.className = 'review-card';
       div.innerHTML = `
         <p><strong>Question ${item.questionNumber}: ${item.question}</strong></p>
-        <p style="color: #ef4444;">❌ Your Answer: ${item.userAnswer}</p>
-        <p style="color: #0fd461;">✅ Correct Answer: ${item.correctAnswer}</p>
+        <p class="review-line wrong">${icon('xCircle', 16)}<span>Your Answer: ${item.userAnswer}</span></p>
+        <p class="review-line right">${icon('checkCircle', 16)}<span>Correct Answer: ${item.correctAnswer}</span></p>
       `;
       reviewContainer.appendChild(div);
     });
@@ -385,7 +393,9 @@ function resetToHome() {
 function toggleTheme() {
   document.body.classList.toggle('light-mode');
   const isLight = document.body.classList.contains('light-mode');
-  themeToggleBtn.textContent = isLight ? '🌙 Dark Mode' : '☀️ Light Mode';
+  // the button shows the mode you can switch TO
+  setIconLabel(themeToggleBtn, isLight ? 'moon' : 'sun', isLight ? 'Dark mode' : 'Light mode');
+  themeToggleBtn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
 }
 
 // --- EVENT LISTENERS ---
@@ -441,4 +451,5 @@ restartBtn.addEventListener('click', resetToHome);
 saveScoreForm.addEventListener('submit', saveHighScore);
 
 // Initial load
+renderIcons(); // swap the <i data-icon> placeholders for real SVG icons
 loadLeaderboard();

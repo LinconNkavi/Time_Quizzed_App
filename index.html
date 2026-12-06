@@ -13,25 +13,25 @@
 
     <!-- Theme Switcher Header -->
     <div class="top-bar">
-      <button id="theme-toggle-btn" class="theme-btn">☀️ Light Mode</button>
+      <button id="theme-toggle-btn" class="theme-btn" aria-label="Switch to light mode"><i data-icon="sun" data-size="16"></i><span>Light mode</span></button>
     </div>
     
     <!-- 1. START SCREEN -->
     <div id="start-screen">
       <h1>Timed Quiz App</h1>
       <div class="info-box">
-        <p><strong>Total Questions:</strong> 15</p>
-        <p><strong>Time Limit Per Question:</strong> 15 seconds</p>
-        <p><strong>Anti-Cheat Active:</strong> Attempted questions cannot be changed when navigating back.</p>
+        <p><i data-icon="listChecks"></i><span><strong>Total Questions:</strong> 15</span></p>
+        <p><i data-icon="timer"></i><span><strong>Time Limit Per Question:</strong> 15 seconds</span></p>
+        <p><i data-icon="shield"></i><span><strong>Anti-Cheat Active:</strong> Attempted questions cannot be changed when navigating back.</span></p>
       </div>
 
       <div style="text-align: center;">
-        <button id="start-btn" class="btn">Start Quiz</button>
+        <button id="start-btn" class="btn"><i data-icon="play" data-size="16"></i><span>Start Quiz</span></button>
       </div>
 
       <div class="leaderboard">
         <h3>
-          <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcR-OYt_AJJLbM6Abjp1PKFzeKVRdeEVDcADnQoOFUEpUO6Fky-7YobMZRQd0OSWwEWOVmCaD6Pj8kd9Axc" alt="Trophy Icon" class="trophy-icon"> 
+           <i data-icon="trophy" data-size="20"></i> 
           Top 5 Leaderboard
         </h3>
         <table class="leaderboard-table">
@@ -54,14 +54,14 @@
     <!-- 2. QUIZ SCREEN -->
     <div id="quiz-screen" class="hidden">
       <div id="alert-banner" class="alert-box hidden">
-        ⚠️ This question has already been attempted! You cannot change your answer.
+        <i data-icon="alert"></i><span>This question has already been attempted! You cannot change your answer.</span>
       </div>
 
       <div class="quiz-header">
         <span id="question-tracker">Question 1 / 15</span>
         <div class="header-right">
-          <button id="pause-btn" class="pause-btn">⏸️ Pause</button>
-          <span id="timer-display" class="timer-badge">⏳ 15s</span>
+          <button id="pause-btn" class="pause-btn"><i data-icon="pause" data-size="15"></i><span>Pause</span></button>
+          <span id="timer-display" class="timer-badge"><i data-icon="timer" data-size="16"></i><span>15s</span></span>
         </div>
       </div>
 
@@ -72,8 +72,8 @@
       </div>
 
       <div class="navigation-controls">
-        <button id="prev-btn" class="btn btn-secondary"> Back</button>
-        <button id="next-btn" class="btn">Next </button>
+        <button id="prev-btn" class="btn btn-secondary"><i data-icon="chevronLeft"></i><span>Back</span></button>
+        <button id="next-btn" class="btn"><span>Next</span><i data-icon="chevronRight"></i></button>
       </div>
     </div>
 
@@ -87,7 +87,7 @@
 
       <form id="save-score-form" class="save-score-form">
         <input type="text" id="username" placeholder="Enter your name" required />
-        <button type="submit" class="btn">Save Score</button>
+        <button type="submit" class="btn"><i data-icon="save" data-size="16"></i><span>Save Score</span></button>
       </form>
 
       <div id="review-section">
@@ -98,7 +98,7 @@
       </div>
 
       <div style="text-align: center; margin-top: 20px;">
-        <button id="restart-btn" class="btn btn-secondary">Retake the Quiz Test</button>
+        <button id="restart-btn" class="btn btn-secondary"><i data-icon="restart" data-size="16"></i><span>Retake the Quiz Test</span></button>
       </div>
     </div>
 
@@ -116,6 +116,7 @@
   </div>
 
   <!-- Scripts loaded sequentially -->
+  <script src="icons.js"></script>
   <script src="question.js"></script>
   <script src="script.js"></script>
 </body>
